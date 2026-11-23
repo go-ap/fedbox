@@ -48,7 +48,7 @@ func Test_C2S_RemoveRequests(t *testing.T) {
 		ap.WithActor(person1),
 		ap.WithObject(note.ID),
 		ap.WithAudience(vocab.PublicNS),
-		ap.WithOrigin(target.ID),
+		ap.WithTarget(target.ID),
 	)
 
 	toRun := []tests.RunnableTest{
