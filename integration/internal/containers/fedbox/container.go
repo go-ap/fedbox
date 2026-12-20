@@ -91,10 +91,10 @@ func (fc Container) Exec(ctx context.Context, cmd []string, opts ...exec.Process
 		initFns = append(initFns, ssh.PublicKeys(sig))
 	}
 	if len(initFns) == 0 {
-		return 0, nil, fmt.Errorf("no SSH authorization methods found")
+		return 0, nil, fmt.Errorf("no SSH authorization methods found for command %v", cmd)
 	}
 	if len(fc.img.conf.Hostname) == 0 {
-		return 0, nil, fmt.Errorf("no user for SSH authorization found")
+		return 0, nil, fmt.Errorf("no user for SSH authorization found for command %v", cmd)
 	}
 	config := &ssh.ClientConfig{
 		User:            conf.ExecConfig.User,
@@ -105,7 +105,7 @@ func (fc Container) Exec(ctx context.Context, cmd []string, opts ...exec.Process
 
 	client, err := ssh.Dial("tcp", sshHost, config)
 	if err != nil {
-		return 0, nil, fmt.Errorf("unable to connect to SSH server %s %w", sshHost, err)
+		return 0, nil, fmt.Errorf("unable to connect to SSH server %s %w for command %v", sshHost, err, cmd)
 	}
 
 	session, err := client.NewSession()
@@ -124,9 +124,9 @@ func (fc Container) Exec(ctx context.Context, cmd []string, opts ...exec.Process
 
 	if err = session.Run(strings.Join(cmd, " ")); err != nil {
 		if errBuff.Len() == 0 {
-			return 0, nil, fmt.Errorf("command execution failed: %w", err)
+			return 0, nil, fmt.Errorf("command %v execution failed: %w", cmd, err)
 		}
-		return 0, nil, fmt.Errorf("command execution failed: %w\n%s", err, errBuff.String())
+		return 0, nil, fmt.Errorf("command %v execution failed: %w\n%s", cmd, err, errBuff.String())
 	}
 	// NOTE(marius): if stdErr had output, we treat it as an error
 	if errBuff.Len() > 0 {

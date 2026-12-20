@@ -19,7 +19,7 @@ import (
 
 func Test_C2S_RemoveRequests(t *testing.T) {
 	tokenP1 := new(c2s.BearerSigner)
-	rootExec := c.ExecAs(c2sRootIRI, ed2559Key)
+	rootExec := c.ExecAs(c2sRootIRI, serverRSAKey)
 
 	target := ap.Collection(ap.WithID(c2sRootIRI.AddPath("objects/target-collection")))
 	note := ap.Object(
@@ -30,7 +30,7 @@ func Test_C2S_RemoveRequests(t *testing.T) {
 	conf := fedbox.C2SConfig(
 		fedbox.WithImageName(imageName),
 		fedbox.WithItems(person1, target, note),
-		fedbox.WithPrivateKey(ed2559Key),
+		fedbox.WithPrivateKey(serverRSAKey),
 		fedbox.WithCommands(rootExec.ExtractOAuth2Bearer(person1.ID, tokenP1)),
 		fedbox.Verbose(verbose), fedbox.WithCodeCoverage(coverage),
 	)

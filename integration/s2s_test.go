@@ -61,10 +61,10 @@ func Test_S2S_SharedInbox(t *testing.T) {
 	)
 
 	adminTok := new(c2s.BearerSigner)
-	rootExec := c.ExecAs(c2sRootIRI, ed2559Key)
+	rootExec := c.ExecAs(c2sRootIRI, serverRSAKey)
 	c2sConf := fedbox.C2SConfig(
 		fedbox.WithImageName(imageName),
-		fedbox.WithPrivateKey(ed2559Key),
+		fedbox.WithPrivateKey(serverRSAKey),
 		fedbox.WithItems(tagAdmin, admin),
 		fedbox.WithCommands(rootExec.ExtractOAuth2Bearer(admin.ID, adminTok)),
 	)

@@ -987,7 +987,7 @@ func bootstrapApps(t *testing.T, l lw.Logger, apps map[vocab.IRI]*fedbox.FedBOX,
 		if err := saveMocks(mocks, app.Conf, app.Storage, l); err != nil {
 			t.Fatalf("%s", err)
 		}
-		ctx, stopFn := context.WithCancel(context.TODO())
+		ctx, stopFn := context.WithCancel(t.Context())
 
 		t.Cleanup(func() {
 			stopFn()

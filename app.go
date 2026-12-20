@@ -198,7 +198,7 @@ func IsProxyURL(i vocab.IRI) bool {
 type actorVerifier interface {
 	// Verify validates a request for the existence of an authorized ActivityPub [vocab.Actor] that has
 	// operated it.
-	Verify(*http.Request) (vocab.Actor, error)
+	Verify(*http.Request) (vocab.Item, error)
 }
 
 // Run is the wrapper for starting the web-server and handling signals
@@ -212,6 +212,9 @@ func (fb *FedBOX) Run(ctx context.Context) error {
 	}
 	if fb.Conf.Storage != "" {
 		logCtx["storage"] = fb.Conf.Storage
+	}
+	if fb.Conf.Storage != "" {
+		logCtx["storage-cache"] = fb.Conf.StorageCache
 	}
 	if fb.Conf.Env != "" {
 		logCtx["env"] = fb.Conf.Env

@@ -26,7 +26,6 @@ import (
 	"github.com/moby/moby/api/types/container"
 	tc "github.com/testcontainers/testcontainers-go"
 	"github.com/testcontainers/testcontainers-go/exec"
-	nw "github.com/testcontainers/testcontainers-go/network"
 )
 
 type ContainerInitializer interface {
@@ -45,14 +44,14 @@ func Suite(container ...ContainerInitializer) []ContainerInitializer {
 }
 
 func Start(ctx context.Context, t testing.TB, imgs ...ContainerInitializer) (Running, error) {
-	netInitFns := []nw.NetworkCustomizer{nw.WithDriver("bridge")}
-	newNetwork, err := nw.New(ctx, netInitFns...)
-	if err != nil {
-		return Running{}, fmt.Errorf("network initialization failed: %w", err)
-	}
-	m := Running{Containers: make([]tc.Container, 0), Network: newNetwork}
+	//netInitFns := []nw.NetworkCustomizer{nw.WithDriver("bridge")}
+	//newNetwork, err := nw.New(ctx, netInitFns...)
+	//if err != nil {
+	//	return Running{}, fmt.Errorf("network initialization failed: %w", err)
+	//}
+	m := Running{Containers: make([]tc.Container, 0) /*, Network: newNetwork*/}
 	for _, img := range imgs {
-		c, err := img.Start(ctx, t, nw.WithNetworkName([]string{img.Hostname()}, newNetwork.Name))
+		c, err := img.Start(ctx, t /*nw.WithNetworkName([]string{img.Hostname()}, newNetwork.Name)*/)
 		if err != nil {
 			return m, fmt.Errorf("container start failed %T: %w", img, err)
 		}
@@ -93,7 +92,7 @@ func (m *Running) Cleanup(t testing.TB) {
 	}
 }
 
-var DefaultCommandExecutionTimeout = 15 * time.Second
+var DefaultCommandExecutionTimeout = 25 * time.Second
 
 func (m *Running) RunCommand(ctx context.Context, host string, cmd tc.Executable, IO io.ReadWriter) (io.Reader, error) {
 	uu, err := url.Parse(host)

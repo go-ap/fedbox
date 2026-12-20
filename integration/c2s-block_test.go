@@ -21,11 +21,11 @@ func Test_C2S_BlockRequests(t *testing.T) {
 	tokenP1 := new(c2s.BearerSigner)
 	tokenP3 := new(c2s.BearerSigner)
 
-	rootExec := c.ExecAs(c2sRootIRI, ed2559Key)
+	rootExec := c.ExecAs(c2sRootIRI, serverRSAKey)
 	conf := fedbox.C2SConfig(
 		fedbox.WithImageName(imageName),
 		fedbox.WithItems(person1, person3),
-		fedbox.WithPrivateKey(ed2559Key),
+		fedbox.WithPrivateKey(serverRSAKey),
 		fedbox.WithCommands(
 			rootExec.ExtractOAuth2Bearer(person1.ID, tokenP1),
 			rootExec.ExtractOAuth2Bearer(person3.ID, tokenP3),

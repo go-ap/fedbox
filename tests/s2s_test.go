@@ -158,12 +158,12 @@ var S2SReceiveTests = testPairs{
 						obj: &objectVal{
 							id:  generatedAccept.ObjectID,
 							typ: string(vocab.FollowType),
+							act: &objectVal{
+								id: defaultS2SAccount().ID,
+							},
 							obj: &objectVal{
 								id:  defaultC2SAccount().ID,
 								typ: string(vocab.PersonType),
-							},
-							act: &objectVal{
-								id: defaultS2SAccount().ID,
 							},
 						},
 					},

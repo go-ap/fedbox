@@ -28,11 +28,11 @@ func Test_C2S_ShareRequests(t *testing.T) {
 	)
 
 	token := new(c2s.BearerSigner)
-	rootExec := c.ExecAs(c2sRootIRI, ed2559Key)
+	rootExec := c.ExecAs(c2sRootIRI, serverRSAKey)
 	conf := fedbox.C2SConfig(
 		fedbox.WithImageName(imageName),
 		fedbox.WithItems(person1, article3),
-		fedbox.WithPrivateKey(ed2559Key),
+		fedbox.WithPrivateKey(serverRSAKey),
 		fedbox.WithCommands(rootExec.ExtractOAuth2Bearer(person1.ID, token)),
 		fedbox.Verbose(verbose), fedbox.WithCodeCoverage(coverage),
 	)

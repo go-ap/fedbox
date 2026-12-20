@@ -25,7 +25,7 @@ func Test_C2S_Requests(t *testing.T) {
 	conf := fedbox.C2SConfig(
 		fedbox.WithImageName(imageName),
 		fedbox.WithItems(tagAdmin, admin),
-		fedbox.WithPrivateKey(ed2559Key),
+		fedbox.WithPrivateKey(serverRSAKey),
 		fedbox.Verbose(verbose), fedbox.WithCodeCoverage(coverage),
 	)
 	cont, err := fedbox.StartContainers(t.Context(), t, conf)

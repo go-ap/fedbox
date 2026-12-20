@@ -19,10 +19,11 @@ import (
 
 func Test_C2S_AddRequests(t *testing.T) {
 	tokenP1 := new(c2s.BearerSigner)
-	rootExec := c.ExecAs(c2sRootIRI, ed2559Key)
+	rootExec := c.ExecAs(c2sRootIRI, serverRSAKey)
 
 	target := ap.Collection(
 		ap.WithID(c2sRootIRI.AddPath("objects/target-collection")),
+		ap.WithAttributedTo(person1.ID),
 	)
 	note := ap.Object(
 		ap.WithID(c2sRootIRI.AddPath("objects/note")),
@@ -35,7 +36,7 @@ func Test_C2S_AddRequests(t *testing.T) {
 	conf := fedbox.C2SConfig(
 		fedbox.WithImageName(imageName),
 		fedbox.WithItems(person1, note, target),
-		fedbox.WithPrivateKey(ed2559Key),
+		fedbox.WithPrivateKey(serverRSAKey),
 		fedbox.WithCommands(rootExec.ExtractOAuth2Bearer(person1.ID, tokenP1)),
 		fedbox.Verbose(verbose), fedbox.WithCodeCoverage(coverage),
 	)
@@ -45,7 +46,7 @@ func Test_C2S_AddRequests(t *testing.T) {
 		t.Fatalf("Unable to start test containers: %+v", err)
 	}
 
-	add5ID := c2sRootIRI.AddPath("activities/add-5")
+	add5ID := c2sRootIRI.AddPath("activities/add-0")
 	add5 := ap.Add(
 		ap.WithActor(person1),
 		ap.WithAudience(vocab.PublicNS),

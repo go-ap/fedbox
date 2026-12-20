@@ -104,7 +104,7 @@ func WithConfig(conf config.Options) configInitFn {
 }
 
 func InitConfig(init ...configInitFn) *Config {
-	privateKey, _ := rsa.GenerateKey(rand.Reader, 2048)
+	privateKey, _ := rsa.GenerateKey(rand.Reader, 4096)
 	conf := &Config{
 		Items:   make(vocab.ItemCollection, 0),
 		Key:     privateKey,
@@ -135,7 +135,10 @@ func StartContainers(ctx context.Context, t *testing.T, configs ...*Config) (c.R
 	errs := make([]error, 0, len(configs))
 	for _, conf := range configs {
 		if conf.Key == nil {
-			conf.Key, _ = rsa.GenerateKey(rand.Reader, 2048)
+			var err error
+			if conf.Key, err = rsa.GenerateKey(rand.Reader, 4096); err != nil {
+				errs = append(errs, err)
+			}
 		}
 		if conf.Pw == "" {
 			conf.Pw = rand.Text()[:8]

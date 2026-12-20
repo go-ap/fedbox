@@ -3,6 +3,7 @@ package integration
 import (
 	"crypto"
 	"crypto/rand"
+	"crypto/rsa"
 	"time"
 
 	vocab "github.com/go-ap/activitypub"
@@ -13,7 +14,6 @@ import (
 	"github.com/go-ap/fedbox/internal/config"
 	"github.com/go-ap/filters"
 	"github.com/go-ap/storage-conformance-suite/gen"
-	"golang.org/x/crypto/ed25519"
 )
 
 var (
@@ -31,7 +31,7 @@ var (
 		ap.WithPublished(time.Now().Round(2*time.Second)), // NOTE(marius): to order it at the top of the collection
 	)
 
-	_, ed2559Key, _ = ed25519.GenerateKey(rand.Reader)
+	serverRSAKey, _ = rsa.GenerateKey(rand.Reader, 4096)
 
 	tagAdmin = ap.Object(
 		ap.WithID(c2sRootIRI.AddPath("objects/0")),

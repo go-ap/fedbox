@@ -100,17 +100,20 @@ func (fb *FedBOX) actorFromRequestWithClient(r *http.Request, cl *client.C, rece
 		ar = auth.Verifier(initFns...)
 	}
 
-	actor, err := ar.Verify(r)
+	var actor *vocab.Actor
+	maybeActor, err := ar.Verify(r)
 	if err != nil {
 		if fb.Conf.Env.IsTest() {
 			if actorID, exists := strings.CutPrefix(r.Header.Get("Signature"), "keyId=\""); exists {
 				actorID = strings.TrimSuffix(actorID, "\"")
-				actor = vocab.Actor{ID: vocab.IRI(actorID)}
+				actor = &vocab.Actor{ID: vocab.IRI(actorID)}
 			}
 		}
 		fb.Logger.WithContext(lw.Ctx{"err": err.Error()}).Errorf("unable to load an authorized Actor from request")
 	}
-	return actor
+	actor, err = vocab.ToActor(maybeActor)
+
+	return *actor
 }
 
 var pathNotFound = func(r *http.Request) error {

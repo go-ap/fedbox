@@ -2,6 +2,7 @@ package fedbox
 
 import (
 	"bytes"
+	"context"
 	"fmt"
 	"io"
 	"net/url"
@@ -335,7 +336,7 @@ func (i ImportCmd) Run(ctl *Base) error {
 				return nil
 			}
 			if vocab.IsIRI(a.Actor) {
-				if maybeActor, err := importer.DereferenceItem(a.Actor); err == nil {
+				if maybeActor, err := importer.DereferenceItem(context.TODO(), a.Actor); err == nil {
 					if act, err := vocab.ToActor(maybeActor); err == nil {
 						actor = act
 						a.Actor = act
