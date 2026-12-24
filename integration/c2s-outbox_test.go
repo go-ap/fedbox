@@ -112,11 +112,10 @@ func Test_C2S_Requests(t *testing.T) {
 				Signer(draftSig.SignDraft).
 				BodyBytes([]byte(`{"type":"Flag"}`)),
 			Res: tests.Response().
-				HasCode(http.StatusBadRequest).
+				HasCode(http.StatusUnauthorized).
 				HasContentType(client.ContentTypeJson).
 				HasErrors(
-					errors.NewBadRequest(errors.BadRequestf("Activity is not valid: empty activity id"), "Unable to save activity Flag to %s", vocab.Inbox.IRI(admin)),
-					errors.BadRequestf("Activity is not valid: empty activity id"),
+					errors.Unauthorizedf("authorized Actor is invalid"),
 				),
 		},
 		tests.TestSuite{

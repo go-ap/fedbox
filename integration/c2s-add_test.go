@@ -46,7 +46,7 @@ func Test_C2S_AddRequests(t *testing.T) {
 		t.Fatalf("Unable to start test containers: %+v", err)
 	}
 
-	add5ID := c2sRootIRI.AddPath("activities/add-0")
+	add5ID := c2sRootIRI.AddPath("activities/add-5")
 	add5 := ap.Add(
 		ap.WithActor(person1),
 		ap.WithAudience(vocab.PublicNS),

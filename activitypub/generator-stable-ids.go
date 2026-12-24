@@ -48,8 +48,23 @@ func GenerateID(it vocab.Item, partOf vocab.IRI, by vocab.Item) (vocab.ID, error
 
 	if typ != nil {
 		typLbl = strings.ToLower(typ.AsTypes().String())
+	} else if vocab.IsLink(it) {
+		typLbl = "mention"
 	}
 
+	cnt.Add(1)
 	id := base.AddPath(typLbl + "-" + strconv.FormatInt(cnt.Load(), 10))
-	return id, nil
+	var err error
+	if vocab.IsLink(it) {
+		err = vocab.OnLink(it, func(link *vocab.Link) error {
+			link.ID = id
+			return nil
+		})
+	} else {
+		err = vocab.OnObject(it, func(ob *vocab.Object) error {
+			ob.ID = id
+			return nil
+		})
+	}
+	return id, err
 }

@@ -11,6 +11,7 @@ import (
 	"time"
 
 	vocab "github.com/go-ap/activitypub"
+	"github.com/go-ap/activitypub/build"
 	"github.com/go-ap/errors"
 	ap "github.com/go-ap/fedbox/activitypub"
 	"github.com/go-ap/filters"
@@ -75,14 +76,13 @@ func (a AddActorCmd) Run(ctl *Base) error {
 		}
 
 		now := time.Now().UTC()
-		p := &vocab.Actor{
-			Type: a.Type,
-			// TODO(marius): when adding authentication to the command, we can set here the actor that executes it
-			AttributedTo:      author.GetLink(),
-			Generator:         ctl.Service.ID,
-			Published:         now,
-			PreferredUsername: vocab.DefaultLangValue(name),
-		}
+		p := build.Actor(
+			build.WithType(a.Type),
+			build.WithAttributedTo(author.GetID()),
+			build.WithGenerator(ctl.Service.ID),
+			build.WithPublished(now),
+			build.WithPreferredUsername(vocab.DefaultLangValue(name)),
+		)
 		if len(tags) > 0 {
 			p.Tag = tags
 		}
@@ -325,7 +325,7 @@ func (i ImportCmd) Run(ctl *Base) error {
 	count := 0
 	start := time.Now().Round(0)
 
-	importer := ctl.Saver(&ctl.Service, i.SkipRemotes, true)
+	importer := ctl.Importer(&ctl.Service, i.SkipRemotes, true)
 	for _, it := range col {
 		_, _ = fmt.Fprintf(ctl.out, "Processing %s[%v]\n", it.GetType(), ObjectTypeOf(it))
 		actor := &ctl.Service
@@ -406,7 +406,13 @@ func SortImportActivitiesByDeps(c1, c2 vocab.Item) int {
 	}
 
 	act1, ob1 := actObFn(c1)
+	if act1 == nil {
+		return 0
+	}
 	act2, ob2 := actObFn(c2)
+	if act2 == nil {
+		return 0
+	}
 
 	at1 := vocab.ActorTypes.Match(ob1.GetType())
 	at2 := vocab.ActorTypes.Match(ob2.GetType())

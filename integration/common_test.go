@@ -131,8 +131,9 @@ func plausibleRandomObjects(pubKey crypto.PublicKey, cnt int) vocab.ItemCollecti
 	service := root(c2sRootIRI, ap.WithPublicKey(ap.PublicKey("", pubKey)))
 
 	gen.DefaultHost = c2sRootIRI
-	gen.SetItemID = func(it vocab.Item) {
-		ap2.GenerateID(it, c2sRootIRI, service)
+	gen.SetItemID = func(it vocab.Item) error {
+		_, err := ap2.GenerateID(it, c2sRootIRI, service)
+		return err
 	}
 	gen.RootID = service.ID
 	gen.Root = service

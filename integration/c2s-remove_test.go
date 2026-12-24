@@ -21,7 +21,10 @@ func Test_C2S_RemoveRequests(t *testing.T) {
 	tokenP1 := new(c2s.BearerSigner)
 	rootExec := c.ExecAs(c2sRootIRI, serverRSAKey)
 
-	target := ap.Collection(ap.WithID(c2sRootIRI.AddPath("objects/target-collection")))
+	target := ap.Collection(
+		ap.WithID(c2sRootIRI.AddPath("objects/target-collection")),
+		ap.WithAttributedTo(person1.ID),
+	)
 	note := ap.Object(
 		ap.WithID(c2sRootIRI.AddPath("objects/note")),
 		ap.WithType("Note"),

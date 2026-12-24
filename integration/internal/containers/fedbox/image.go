@@ -291,15 +291,11 @@ const DefaultStartupTimeout = 25 * time.Second
 
 func defaultFedBOXRequest(fb *Image) tc.GenericContainerRequest {
 	return tc.GenericContainerRequest{
-		ContainerRequest: tc.ContainerRequest{
-			WaitingFor: wait.ForAny(
-				wait.ForAll(
-					wait.ForListeningPort(strconv.Itoa(fb.conf.HTTPPort)),
-					wait.ForListeningPort(strconv.Itoa(fb.conf.SSHPort)),
-				),
-				wait.ForLog("Started"),
-			).WithStartupTimeoutDefault(DefaultStartupTimeout),
-		},
+		WaitingFor: wait.ForAll(
+			wait.ForListeningPort(strconv.Itoa(fb.conf.HTTPPort)),
+			wait.ForListeningPort(strconv.Itoa(fb.conf.SSHPort)),
+			wait.ForLog("Started"),
+		).WithStartupTimeoutDefault(DefaultStartupTimeout),
 		ProviderType: tc.ProviderPodman,
 		Started:      true,
 	}
